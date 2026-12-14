@@ -1,0 +1,59 @@
+﻿/* CSS Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; }
+
+/* Custom Properties */
+:root {
+    --primary: #2c3e50;
+    --secondary: #3498db;
+    --accent: #e74c3c;
+    --light: #f4f4f4;
+    --dark: #2c3e50;
+    --white: #fff;
+    --text-gray: #555;
+}
+
+/* Navigation */
+nav { background: var(--primary); padding: 1rem 2rem; position: sticky; top: 0; z-index: 100; }
+nav .logo { font-size: 1.5rem; font-weight: bold; color: var(--white); }
+nav ul { list-style: none; display: flex; gap: 2rem; }
+nav ul li a { color: #bdc3c7; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+nav ul li a:hover { color: var(--secondary); }
+
+/* Hero */
+.hero { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://picsum.photos/1200/600?random=1') center/cover no-repeat; height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); }
+.hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+.hero p { font-size: 1.5rem; margin-bottom: 2rem; }
+.btn { padding: 0.8rem 1.5rem; background: var(--secondary); color: var(--white); text-decoration: none; border-radius: 5px; font-size: 1rem; transition: 0.3s; }
+.btn:hover { background: var(--accent); transform: translateY(-2px); }
+
+/* Destinations */
+.destinations { padding: 3rem 2rem; background: var(--light); }
+.dest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+.dest-card { background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: 0.3s; }
+.dest-card:hover { transform: translateY(-5px); }
+.dest-card img { width: 100%; height: 200px; object-fit: cover; }
+.dest-card h3 { padding: 1rem; }
+.dest-card p { padding: 0 1rem 1rem; }
+
+/* Packages */
+.packages { padding: 3rem 2rem; }
+.pack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+.pack-card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; transition: 0.3s; }
+.pack-card:hover { box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+
+/* Why Choose Us */
+.why { padding: 3rem 2rem; text-align: center; }
+.why i { font-size: 2rem; color: var(--secondary); margin-bottom: 1rem; }
+
+/* Testimonials */
+.testimonials { padding: 3rem 2rem; background: var(--light); }
+.test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+.test-card { background: var(--white); padding: 1rem; border-radius: 8px; }
+
+/* Footer */
+footer { padding: 2rem; background: var(--primary); color: var(--white); text-align: center; margin-top: 2rem; }
+
+/* Responsive */
+@media (max-width: 768px) { .hero h1 { font-size: 2rem; } nav ul { gap: 1rem; } }

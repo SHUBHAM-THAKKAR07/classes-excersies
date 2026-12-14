@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix - Stream Movies & TV Shows</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', sans-serif; background: #141414; color: #fff; }
+a { text-decoration: none; color: inherit; }
+.navbar { position: sticky; top: 0; background: #141414; z-index: 100; padding: 1rem 2rem; }
+.navbar .logo { font-size: 1.8rem; font-weight: 900; color: #e50914; letter-spacing: 2px; }
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a { font-size: 14px; font-weight: 600; color: #b3b3b3; transition: color 0.2s; position: relative; padding-bottom: 2px; }
+.nav-links a:hover { color: #e50914; }
+.dropdown { position: relative; }
+.dropdown-btn { cursor: pointer; display: flex; align-items: center; gap: 4px; }
+.dropdown-menu {
+    position: absolute; top: 100%; left: 0; background: #1f1f1f; border: 1px solid #333;
+    border-radius: 6px; min-width: 180px; padding: 1rem 0; opacity: 0; visibility: hidden;
+    transform: translateY(10px); transition: all 0.3s ease; z-index: 50;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+.dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.dropdown-menu a { display: block; padding: 0.7rem 1.2rem; font-size: 13px; color: #ccc; transition: all 0.2s; white-space: nowrap; }
+.dropdown-menu a:hover { background: #2a2a2a; color: #e50914; padding-left: 1rem; }
+.hero { height: 60vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url('https://picsum.photos/1200/500?random=10') center/cover no-repeat; position: relative; display: flex; align-items: center; padding: 0 2rem; }
+.hero .tagline { max-width: 700px; }
+.hero h1 { font-size: 2.8rem; margin-bottom: 1rem; color: #e50914; }
+.hero p { font-size: 1rem; opacity: 0.8; margin-bottom: 2rem; max-width: 500px; }
+.btn { padding: 0.8rem 1.6rem; border: none; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: 600; transition: transform 0.2s, background 0.2s; }
+.btn.play { background: #e50914; color: #fff; }
+.btn.play:hover { background: #f42029; transform: scale(1.02); }
+.btn.info { background: #333; color: #fff; padding: 0.8rem 2rem; }
+.btn.info:hover { background: #444; }
+.carousel { padding: 2rem; }
+.carousel h2 { font-size: 1.5rem; margin-bottom: 1rem; color: #e50914; }
+.movie-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.movie-card { aspect-ratio: 2/3; background: #1f1f1f; border: 2px solid #1f1f1f; border-radius: 6px; overflow: hidden; transition: all 0.3s; position: relative; }
+.movie-card:hover { transform: scale(1.05); border-color: #e50914; box-shadow: 0 0 12px rgba(229,9,20,0.3); }
+.movie-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.movie-card .play-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); opacity: 0; transition: opacity 0.3s; display: flex; align-items: center; justify-content: center; }
+.movie-card:hover .play-overlay { opacity: 1; }
+.play-overlay span { color: #e50914; font-size: 2rem; }
+@media (max-width: 900px) { .movie-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 500px) { .movie-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 2rem; } }
+</style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="logo">NETFLIX</div>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#movies">Movies</a>
+        <a href="#tvshows">TV Shows</a>
+        <div class="dropdown">
+            <a href="#" class="dropdown-btn">My List<span>▼</span></a>
+            <div class="dropdown-menu">
+                <a href="index.html">Netflix Homepage</a>
+                <a href="beauty.html">Beauty Parlour</a>
+                <a href="car.html">Car Showroom</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="tagline">
+        <h1>FEATURED MOVIE</h1>
+        <p>When a young boy vanishes, a small town uncovers mysteries involving supernatural forces and one strange little girl.</p>
+        <button class="btn play">Play</button>
+        <button class="btn info">Info</button>
+    </div>
+</section>
+
+<section style="padding: 2rem;">
+    <h2>Movie Carousel</h2>
+    <div class="movie-grid">
+        <div class="movie-card"><img src="https://picsum.photos/300/450?random=1" alt="Movie 1"><div class="play-overlay"><span>▶</span></div></div>
+        <div class="movie-card"><img src="https://picsum.photos/300/450?random=2" alt="Movie 2"><div class="play-overlay"><span>▶</span></div></div>
+        <div class="movie-card"><img src="https://picsum.photos/300/450?random=3" alt="Movie 3"><div class="play-overlay"><span>▶</span></div></div>
+        <div class="movie-card"><img src="https://picsum.photos/300/450?random=4" alt="Movie 4"><div class="play-overlay"><span>▶</span></div></div>
+        <div class="movie-card"><img src="https://picsum.photos/300/450?random=5" alt="Movie 5"><div class="play-overlay"><span>▶</span></div></div>
+        <div class="movie-card"><img src="https://picsum.photos/300/450?random=6" alt="Movie 6"><div class="play-overlay"><span>▶</span></div></div>
+        <div class="movie-card"><img src="https://picsum.photos/300/450?random=7" alt="Movie 7"><div class="play-overlay"><span>▶</span></div></div>
+        <div class="movie-card"><img src="https://picsum.photos/300/450?random=8" alt="Movie 8"><div class="play-overlay"><span>▶</span></div></div>
+    </div>
+</section>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saffron &amp; Salt | Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --spice: #b8431f; --ink: #2a1f1a; --sand: #faf5ec; --gold: #f3d9a4; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body { font-family: 'Nunito', sans-serif; color: var(--ink); line-height: 1.5; }
+  h1, h2, h3, h4, h5, .brand { font-family: 'Playfair Display', serif; }
+  a { text-decoration: none; }
+  ul { list-style: none; }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-block; border: 2px solid transparent; border-radius: 6px;
+    padding: .7rem 1.8rem; font-size: 1rem; cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .btn-spice { background: var(--spice); color: #fff; }
+  .btn-spice:hover { background: #98351a; }
+  .btn-outline { border-color: #fff; color: #fff; }
+  .btn-outline:hover { background: #fff; color: var(--ink); }
+  .btn-lg { padding: .9rem 2.2rem; font-size: 1.15rem; }
+  .btn-sm { padding: .4rem 1rem; font-size: .9rem; }
+
+  /* ---------- Navbar ---------- */
+  .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: rgba(42, 31, 26, .95); }
+  .nav-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 12px 16px; max-width: 1140px; margin: 0 auto; }
+  .brand { color: var(--gold); font-size: 1.6rem; }
+
+  .nav-toggle { display: none; }
+  .nav-burger { display: block; cursor: pointer; border: 1px solid rgba(255,255,255,.4); border-radius: 6px; padding: 6px 10px; }
+  .nav-burger span { display: block; width: 24px; height: 2px; background: #fff; margin: 5px 0; }
+
+  .nav-menu { display: none; width: 100%; padding-top: 12px; }
+  .nav-toggle:checked ~ .nav-menu { display: block; }
+  .nav-menu a { display: block; color: #eee; padding: 8px 0; }
+  .nav-menu a:hover { color: var(--gold); }
+  .nav-menu .btn-spice { display: inline-block; color: #fff; margin-top: 8px; }
+
+  @media (min-width: 992px) {
+    .nav-burger { display: none; }
+    .nav-menu { display: flex !important; width: auto; padding-top: 0; align-items: center; gap: 8px; }
+    .nav-menu a { padding: 8px 12px; }
+    .nav-menu .btn-spice { margin: 0 0 0 16px; padding: .4rem 1rem; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; text-align: center; color: #fff;
+    background:
+      linear-gradient(rgba(25, 15, 10, .65), rgba(25, 15, 10, .65)),
+      url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&q=80') center / cover;
+  }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.2; }
+  .hero p { font-size: 1.25rem; max-width: 600px; margin: 24px auto; }
+  .hero .btn { margin: 4px; }
+
+  /* ---------- Menu ---------- */
+  .menu-section { background: var(--sand); padding: 72px 0; }
+  .section-head { text-align: center; margin-bottom: 48px; }
+  .section-head h2 { font-size: 2.2rem; margin-bottom: 8px; }
+  .muted { color: #6c757d; }
+
+  .menu-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  @media (min-width: 768px) { .menu-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 992px) { .menu-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .menu-card {
+    background: #fff; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .08); transition: transform .3s;
+  }
+  .menu-card:hover { transform: translateY(-6px); }
+  .menu-card img { display: block; width: 100%; height: 210px; object-fit: cover; }
+  .menu-body { padding: 16px; }
+  .menu-body h5 { font-size: 1.25rem; margin-bottom: 8px; }
+  .menu-body p { font-size: .875rem; color: #6c757d; margin-bottom: 12px; }
+  .price { color: var(--spice); font-weight: 700; font-size: 1.15rem; }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--ink); color: #cfc4ba; padding: 48px 0 16px; }
+  footer h5 { color: var(--gold); font-size: 1.25rem; margin-bottom: 12px; }
+  footer p { font-size: .875rem; margin-bottom: 4px; }
+  footer a { color: #cfc4ba; }
+  footer a:hover { color: #fff; }
+  .footer-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  @media (min-width: 768px) { .footer-grid { grid-template-columns: repeat(3, 1fr); } }
+  footer hr { border: 0; border-top: 1px solid #6c757d; margin: 32px 0 16px; }
+  .copyright { text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="#home">Saffron &amp; Salt</a>
+
+    <!-- CSS-only mobile menu (checkbox trick) -->
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </label>
+
+    <div class="nav-menu">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#footer">Contact</a>
+      <a class="btn btn-spice btn-sm" href="#footer">Book a table</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="container">
+    <h1>Slow-cooked food, made fresh every day</h1>
+    <p>Family recipes, local ingredients and a warm table waiting for you in the heart of Rajkot.</p>
+    <a href="#menu" class="btn btn-spice btn-lg">See the menu</a>
+    <a href="#footer" class="btn btn-outline btn-lg">Reserve a table</a>
+  </div>
+</header>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="section-head">
+      <h2>Our Popular Dishes</h2>
+      <p class="muted">Chosen by our regulars, cooked to order</p>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Wood-fired pizza" loading="lazy">
+        <div class="menu-body">
+          <h5>Wood-fired Pizza</h5>
+          <p>Tomato, mozzarella and fresh basil on a thin crust.</p>
+          <span class="price">₹349</span>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Burger" loading="lazy">
+        <div class="menu-body">
+          <h5>House Burger</h5>
+          <p>Grilled patty, cheddar, pickles and toasted bun.</p>
+          <span class="price">₹249</span>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="Fresh salad bowl" loading="lazy">
+        <div class="menu-body">
+          <h5>Garden Salad Bowl</h5>
+          <p>Seasonal vegetables, seeds and lemon dressing.</p>
+          <span class="price">₹199</span>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80" alt="Dessert platter" loading="lazy">
+        <div class="menu-body">
+          <h5>Dessert Platter</h5>
+          <p>Donuts, cake and ice cream to share.</p>
+          <span class="price">₹279</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h5>Saffron &amp; Salt</h5>
+        <p>Honest food, generous portions and a table for everyone.</p>
+      </div>
+      <div>
+        <h5>Opening hours</h5>
+        <p>Mon – Fri: 11:00 AM – 11:00 PM</p>
+        <p>Sat – Sun: 10:00 AM – 12:00 AM</p>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <p>12 Race Course Road, Rajkot, Gujarat</p>
+        <p>+91 98765 43210</p>
+        <p><a href="mailto:hello@saffronsalt.com">hello@saffronsalt.com</a></p>
+      </div>
+    </div>
+    <hr>
+    <p class="copyright">&copy; 2026 Saffron &amp; Salt. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

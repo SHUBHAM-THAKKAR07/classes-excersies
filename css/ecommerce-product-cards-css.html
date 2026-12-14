@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Cards | Bazaar Picks</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f5f7fb;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #212529;
+    line-height: 1.5;
+  }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 48px 16px; }
+
+  .header { text-align: center; margin-bottom: 48px; }
+  .page-title { color: #1d2a44; font-weight: 700; font-size: 2.5rem; margin-bottom: 8px; }
+  .subtitle { color: #6c757d; }
+
+  /* Responsive grid: 1 column, 2 on tablets, 3 on desktops */
+  .grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  @media (min-width: 576px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 992px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(20, 30, 60, .08);
+    transition: box-shadow .3s;
+  }
+  .product-card:hover { box-shadow: 0 10px 28px rgba(20, 30, 60, .18); }
+
+  .img-wrap { position: relative; overflow: hidden; height: 240px; background: #e9edf4; }
+  .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+  .product-card:hover .img-wrap img { transform: scale(1.12); }
+
+  .discount {
+    position: absolute; top: 12px; left: 12px;
+    background: #e63946; color: #fff;
+    font-weight: 700; font-size: .8rem;
+    padding: 5px 11px; border-radius: 20px;
+  }
+
+  .card-body { padding: 16px; flex: 1; }
+  .stars { color: #f4a300; font-size: .9rem; }
+  .stars span { color: #6c757d; }
+  .card-title { font-size: 1.25rem; margin-top: 4px; margin-bottom: 8px; font-weight: 500; }
+  .card-text { color: #6c757d; font-size: .875rem; margin-bottom: 16px; }
+
+  .new-price { color: #1d2a44; font-weight: 700; font-size: 1.3rem; }
+  .old-price { text-decoration: line-through; color: #8a93a5; font-size: .95rem; margin-left: 8px; }
+
+  .card-footer { padding: 0 16px 16px; }
+  .btn {
+    display: block; width: 100%;
+    background: #212529; color: #fff;
+    border: 0; border-radius: 6px;
+    padding: 8px 16px; font-size: 1rem;
+    cursor: pointer; transition: background .2s;
+  }
+  .btn:hover { background: #000; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1 class="page-title">Today's Top Deals</h1>
+    <p class="subtitle">Hand-picked products at their lowest prices this week</p>
+  </div>
+
+  <div class="grid">
+    <!-- Card 1 -->
+    <div class="product-card">
+      <div class="img-wrap">
+        <span class="discount">-30%</span>
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80" alt="Classic wrist watch" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="stars">★★★★☆ <span>(128)</span></div>
+        <h5 class="card-title">Classic Analog Watch</h5>
+        <p class="card-text">Stainless steel case with a leather strap.</p>
+        <div><span class="new-price">₹2,799</span><span class="old-price">₹3,999</span></div>
+      </div>
+      <div class="card-footer"><button class="btn">Add to cart</button></div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card">
+      <div class="img-wrap">
+        <span class="discount">-45%</span>
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80" alt="Wireless headphones" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="stars">★★★★★ <span>(342)</span></div>
+        <h5 class="card-title">Wireless Headphones</h5>
+        <p class="card-text">Noise reduction with 30-hour battery life.</p>
+        <div><span class="new-price">₹1,649</span><span class="old-price">₹2,999</span></div>
+      </div>
+      <div class="card-footer"><button class="btn">Add to cart</button></div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card">
+      <div class="img-wrap">
+        <span class="discount">-25%</span>
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Red running shoe" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="stars">★★★★☆ <span>(87)</span></div>
+        <h5 class="card-title">Running Sneakers</h5>
+        <p class="card-text">Lightweight, breathable and cushioned.</p>
+        <div><span class="new-price">₹2,249</span><span class="old-price">₹2,999</span></div>
+      </div>
+      <div class="card-footer"><button class="btn">Add to cart</button></div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="product-card">
+      <div class="img-wrap">
+        <span class="discount">-20%</span>
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&q=80" alt="Vintage camera" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="stars">★★★★★ <span>(56)</span></div>
+        <h5 class="card-title">Retro Film Camera</h5>
+        <p class="card-text">35mm camera with a built-in flash.</p>
+        <div><span class="new-price">₹7,199</span><span class="old-price">₹8,999</span></div>
+      </div>
+      <div class="card-footer"><button class="btn">Add to cart</button></div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="product-card">
+      <div class="img-wrap">
+        <span class="discount">-50%</span>
+        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80" alt="Sunglasses" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="stars">★★★★☆ <span>(215)</span></div>
+        <h5 class="card-title">UV Protect Sunglasses</h5>
+        <p class="card-text">Polarised lenses with a durable frame.</p>
+        <div><span class="new-price">₹749</span><span class="old-price">₹1,499</span></div>
+      </div>
+      <div class="card-footer"><button class="btn">Add to cart</button></div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="product-card">
+      <div class="img-wrap">
+        <span class="discount">-35%</span>
+        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80" alt="Backpack" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="stars">★★★★★ <span>(190)</span></div>
+        <h5 class="card-title">Travel Backpack</h5>
+        <p class="card-text">Water-resistant with a laptop compartment.</p>
+        <div><span class="new-price">₹1,299</span><span class="old-price">₹1,999</span></div>
+      </div>
+      <div class="card-footer"><button class="btn">Add to cart</button></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
